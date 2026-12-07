@@ -273,17 +273,6 @@ html, body { height:100%; margin:0; padding:0; overflow:hidden; }
 #colorir-app .cm-modal-actions button { flex:1; padding:12px 8px; border-radius:18px; font-weight:700; font-size:14px;
   display:flex; align-items:center; justify-content:center; gap:6px; }
 #colorir-app .cm-no { background:#e2e8f0; color:#475569; }
-#colorir-app .cm-pix-btn { display:flex; align-items:center; gap:5px; margin-left:6px; padding:6px 12px 6px 8px;
-  border-radius:18px; background:#fff; color:#0f766e; font-weight:700; font-size:14px; }
-#colorir-app .cm-pix-btn svg { width:22px; height:22px; }
-#colorir-app .cm-pix-logo svg { width:56px; height:56px; }
-#colorir-app .cm-pix-box h3 { font-size:24px; }
-#colorir-app .cm-pix-box p { font-size:16px; }
-#colorir-app .cm-pix-key { font-weight:700; text-decoration:none; font-size:22px; letter-spacing:2px; padding-block:10px; color:#0f766e;
-  user-select:all; -webkit-user-select:all; word-break:break-all; }
-#colorir-app .cm-pix-box .cm-modal-actions { justify-content:center; }
-#colorir-app .cm-pix-box .cm-modal-actions button { flex:0 1 auto; padding-inline:22px; font-size:16px; }
-#colorir-app .cm-yes.cm-pix-copy { background:#32bcad; }
 #colorir-app .cm-yes { background:#f43f5e; color:#fff; }
 
 /* ---------- confete ao salvar ---------- */
@@ -295,7 +284,6 @@ html, body { height:100%; margin:0; padding:0; overflow:hidden; }
 @media (max-width:600px) {
   #colorir-app .cm-brand h1, #colorir-app .cm-brand div { display:none; }
   #colorir-app .cm-brand { padding-inline:0; }
-  #colorir-app .cm-pix-btn { font-size:0; gap:0; margin-left:0; padding:7px; }   /* só o ícone, para caber na linha */
 }
 @media (max-width:860px) {
   #colorir-app { padding:10px; gap:8px; }
@@ -337,7 +325,6 @@ html, body { height:100%; margin:0; padding:0; overflow:hidden; }
         <h1>Colorir Mágico</h1>
         <p>Pinte com alegria e imaginação!</p>
       </div>
-      <button class="cm-toy cm-pix-btn" id="cm-pix-btn" aria-label="Doe com Pix"><svg viewBox="0 0 24 24" fill="#32bcad" aria-hidden="true"><g transform="rotate(45 12 12)"><rect x="4.5" y="4.5" width="6.6" height="6.6" rx="1.6"/><rect x="12.9" y="4.5" width="6.6" height="6.6" rx="1.6"/><rect x="4.5" y="12.9" width="6.6" height="6.6" rx="1.6"/><rect x="12.9" y="12.9" width="6.6" height="6.6" rx="1.6"/></g></svg> DOAÇÃO</button>
     </div>
 
     <div class="cm-group">
@@ -458,20 +445,6 @@ html, body { height:100%; margin:0; padding:0; overflow:hidden; }
           <svg viewBox="0 0 24 24" fill="#fb7185"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
           Limpar
         </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ================= MODAL DOAÇÃO ================= -->
-  <div class="cm-modal" id="cm-pix-modal" hidden>
-    <div class="cm-modal-box cm-pix-box">
-      <span class="cm-pix-logo"><svg viewBox="0 0 24 24" fill="#32bcad" aria-hidden="true"><g transform="rotate(45 12 12)"><rect x="4.5" y="4.5" width="6.6" height="6.6" rx="1.6"/><rect x="12.9" y="4.5" width="6.6" height="6.6" rx="1.6"/><rect x="4.5" y="12.9" width="6.6" height="6.6" rx="1.6"/><rect x="12.9" y="12.9" width="6.6" height="6.6" rx="1.6"/></g></svg></span>
-      <h3>Faça uma doação!</h3>
-      <p>Ajude a manter esse projeto no ar.</p>
-      <p>Doe através da chave:</p>
-      <a class="cm-pix-key" href="https://gosite.app.br" target="_blank" rel="noopener">gosite.br@gmail.com</a>
-      <div class="cm-modal-actions">
-        <button class="cm-toy cm-yes cm-pix-copy" id="cm-pix-copy">📋 Copiar chave</button>
       </div>
     </div>
   </div>
@@ -1666,19 +1639,9 @@ document.getElementById('cm-modal-yes').addEventListener('click', function () {
   resetHistory();
 });
 modal.addEventListener('click', function (e) { if (e.target === modal) modal.hidden = true; });
-var pixModal = document.getElementById('cm-pix-modal'), pixCopy = document.getElementById('cm-pix-copy');
-document.getElementById('cm-pix-btn').addEventListener('click', function () { pixModal.hidden = false; });
-pixModal.addEventListener('click', function (e) { if (e.target === pixModal) pixModal.hidden = true; });
-pixCopy.addEventListener('click', function () {
-  if (!navigator.clipboard) return;   // sem https não há clipboard; a chave continua selecionável
-  navigator.clipboard.writeText('gosite.br@gmail.com').then(function () {
-    pixCopy.textContent = '✅ Copiada!';
-    setTimeout(function () { pixCopy.textContent = '📋 Copiar chave'; }, 1500);
-  });
-});
 document.addEventListener('keydown', function (e) {
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); undo(); }
-  if (e.key === 'Escape') { modal.hidden = true; colorModal.hidden = true; galleryModal.hidden = true; pixModal.hidden = true; }
+  if (e.key === 'Escape') { modal.hidden = true; colorModal.hidden = true; galleryModal.hidden = true; }
 });
 
 /* ---------- confetes ao salvar ---------- */
